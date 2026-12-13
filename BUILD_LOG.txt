@@ -41,7 +41,7 @@ tools/CompareStatements.lean:129:        ok := false; IO.println s!"FAIL {thm}: 
 tools/CompareStatements.lean:132:    IO.println s!"{thm}: Challenge placeholder uses sorryAx: {call.contains ``sorryAx}"
 (Challenge.lean:45 and :50 are the two intended sorry lines; Challenge.lean:8 is a comment; the tools/CompareStatements.lean lines are the words in the comparison tool itself, copied from the author's difference triangle set repository. HookBias/ and Solution.lean and Axioms.lean: no hit.)
 
-== 5. statement text against the source Statement.lean (/Users/tylerorden/Desktop/MathProofs/control/open_problems_run_2026-12-12/lane_4_lean_reattack/core5/Statement.lean) ==
+== 5. statement text against the source Statement.lean (the earlier single-file version, Statement.lean) ==
 theorems in source Statement.lean: 2 in Challenge.lean: 2
 five_core_hooks_93 IDENTICAL TEXT
 conjecture_1_5_first_inequality_fails IDENTICAL TEXT
@@ -57,7 +57,7 @@ definitions block (namespace .. before first theorem): IDENTICAL TEXT
 > @[expose] public section
 > 
 4c8
-< Lane 4, Dec 12 2026. Statement only (proof is `sorry`).
+< [run label], Dec 12 2026. Statement only (proof is `sorry`).
 ---
 > Dec 12 2026. Statement only (proof is `sorry`).
 

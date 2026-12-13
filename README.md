@@ -2,7 +2,7 @@
 
 **Author:** Tyler Satchel Orden, independent researcher, ORCID 0009-0004-9205-7422.
 
-Lean 4 proof that an inequality in Conjecture 1.5 of N. D. Baruah, H. Das, P. J. Mahanta and M. P. Saikia, "Hook Length Biases in t-Core Partitions", arXiv:2603.10140v2 (12 March 2026), fails at n = 93. A t-core partition is a partition in which no hook length is divisible by t. Write a_{t,k}(n) for the number of hooks of length k, counted over all t-core partitions of n. Conjecture 1.5 of that paper says that a_{5,1}(n) ≥ a_{5,3}(n) ≥ a_{5,6}(n) for all n ≥ 0. Conjecture 1.5 of arXiv:2603.10140v2 (Baruah, Das, Mahanta, Saikia) fails at n = 93: a_{5,1}(93) = 382 < 384 = a_{5,3}(93). This repository proves that the 5-core partitions of 93 have 382 hooks of length 1 and 384 hooks of length 3, so a_{5,1}(93) = 382 < 384 = a_{5,3}(93), and the left inequality a_{5,1}(n) ≥ a_{5,3}(n) does not hold for all n. No `native_decide` is used, and no proof uses `sorry` (only `Challenge.lean`, the registry's statement file, has `sorry` placeholders, by design). The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. No person has refereed the proof or the statements.
+Lean 4 proof that an inequality in Conjecture 1.5 of N. D. Baruah, H. Das, P. J. Mahanta and M. P. Saikia, "Hook Length Biases in t-Core Partitions", arXiv:2603.10140v2 (12 March 2026), fails at n = 93. A t-core partition is a partition in which no hook length is divisible by t. Write a_{t,k}(n) for the number of hooks of length k, counted over all t-core partitions of n. Conjecture 1.5 of that paper says that a_{5,1}(n) ≥ a_{5,3}(n) ≥ a_{5,6}(n) for all n ≥ 0. It fails at n = 93. This repository proves that the 5-core partitions of 93 have 382 hooks of length 1 and 384 hooks of length 3, so a_{5,1}(93) = 382 < 384 = a_{5,3}(93), and the left inequality a_{5,1}(n) ≥ a_{5,3}(n) does not hold for all n. No `native_decide` is used, and no proof uses `sorry` (only `Challenge.lean`, the registry's statement file, has `sorry` placeholders, by design). The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. No person has refereed the proof or the statements.
 
 ## What is proved
 
@@ -16,7 +16,7 @@ The definitions are written out from first principles in the file, so that nothi
 ## What is NOT proved in Lean
 
 - Nothing about any n other than 93.
-- Nothing about the right inequality a_{5,3}(n) ≥ a_{5,6}(n). One sentence, not proved in this repository: the right inequality fails at n = 793 (9732 < 9746), checked elsewhere with `native_decide` and by programs.
+- Nothing about the right inequality a_{5,3}(n) ≥ a_{5,6}(n). Not proved in this repository: the right inequality fails at n = 793 (9732 < 9746). That case is checked in Lean with `native_decide` and by programs in the note below.
 - Nothing about t other than 5, and nothing about hooks of other lengths.
 - That the source paper states Conjecture 1.5 as written: that is a reading of the arXiv text (version 2), recorded in `formalization.yaml`, not a Lean fact.
 
@@ -46,6 +46,10 @@ See BUILD_LOG.txt for the commands and their output: `lake build`, the axioms of
 ## Source of the question
 
 N. D. Baruah, H. Das, P. J. Mahanta and M. P. Saikia, "Hook Length Biases in t-Core Partitions", arXiv:2603.10140 (version 1, 10 March 2026; version 2, 12 March 2026), Conjecture 1.5.
+
+## Note, programs and further cases
+
+A short note with the programs, the lists of 5-cores and the table of all failures for n <= 1000: https://doi.org/10.5281/zenodo.25140732 . It is not refereed.
 
 ## Use of AI
 
