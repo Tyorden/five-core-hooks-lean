@@ -1,0 +1,65 @@
+BUILD LOG, five-core-hooks-lean, 12 December 2026 (clock times from date, US Eastern)
+Lean leanprover/lean4:v4.35.0; Mathlib v4.35.0 (commit 56a005855ea17e0b0958f73ec801ae140b0a1679), .lake/packages is a local link to an already built Mathlib; no lake update, no cache get, no Mathlib rebuild.
+
+== 1. lake build (ulimit -t 3000; nice), clean .lake/build, started 21:08:53 ==
+⚠ [9047/9054] Built Challenge (3.0s)
+warning: Challenge.lean:42:8: declaration uses `sorry`
+warning: Challenge.lean:48:8: declaration uses `sorry`
+✔ [9049/9054] Built HookBias.Anchors (124s)
+✔ [9050/9054] Built HookBias.Proof (236s)
+✔ [9051/9054] Built HookBias (3.8s)
+✔ [9053/9054] Built Solution (3.6s)
+Build completed successfully (9054 jobs).
+nice lake build  253.02s user 96.40s system 140% cpu 4:08.62 total
+(the two sorry warnings are the two statements in Challenge.lean; intended)
+
+== 2. lake env lean Axioms.lean ==
+'HookBias.five_core_hooks_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HookBias.conjecture_1_5_first_inequality_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+(no Lean.ofReduceBool, no sorryAx)
+
+== 3. lake env lean --run tools/CompareStatements.lean $(cat tools/compare_names.txt) ==
+HookBias.five_core_hooks_93: type identical in Challenge and Solution: true
+HookBias.five_core_hooks_93: 544 constants in the statement's closure, 0 differ
+HookBias.five_core_hooks_93: of these, declared in Challenge itself: #[HookBias.IsCore, HookBias.IsPartitionOf, HookBias.boxes, HookBias.hookCount, HookBias.hookLength]
+HookBias.five_core_hooks_93: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+HookBias.five_core_hooks_93: Challenge placeholder uses sorryAx: true
+HookBias.conjecture_1_5_first_inequality_fails: type identical in Challenge and Solution: true
+HookBias.conjecture_1_5_first_inequality_fails: 544 constants in the statement's closure, 0 differ
+HookBias.conjecture_1_5_first_inequality_fails: of these, declared in Challenge itself: #[HookBias.IsCore, HookBias.IsPartitionOf, HookBias.boxes, HookBias.hookCount, HookBias.hookLength]
+HookBias.conjecture_1_5_first_inequality_fails: axioms used by the Solution proof: #[Classical.choice, Quot.sound, propext]
+HookBias.conjecture_1_5_first_inequality_fails: Challenge placeholder uses sorryAx: true
+RESULT: PASS
+
+== 4. grep -rn -E "native_decide|sorry|axiom |unsafe|implemented_by|ofReduceBool" --include=*.lean (outside .lake) ==
+Challenge.lean:8:Dec 12 2026. Statement only (proof is `sorry`).
+Challenge.lean:45:      (∑ l ∈ S, hookCount 1 l) = 382 ∧ (∑ l ∈ S, hookCount 3 l) = 384 := sorry
+Challenge.lean:50:      (∑ l ∈ S, hookCount 3 l) ≤ (∑ l ∈ S, hookCount 1 l) := sorry
+tools/CompareStatements.lean:16:3. the proof in `Solution` depends on no axiom other than `propext`, `Quot.sound` and
+tools/CompareStatements.lean:90:public unsafe def main (args : List String) : IO UInt32 := do
+tools/CompareStatements.lean:129:        ok := false; IO.println s!"FAIL {thm}: uses the axiom {n}"
+tools/CompareStatements.lean:132:    IO.println s!"{thm}: Challenge placeholder uses sorryAx: {call.contains ``sorryAx}"
+(Challenge.lean:45 and :50 are the two intended sorry lines; Challenge.lean:8 is a comment; the tools/CompareStatements.lean lines are the words in the comparison tool itself, copied from the author's difference triangle set repository. HookBias/ and Solution.lean and Axioms.lean: no hit.)
+
+== 5. statement text against the source Statement.lean (/Users/tylerorden/Desktop/MathProofs/control/open_problems_run_2026-12-12/lane_4_lean_reattack/core5/Statement.lean) ==
+theorems in source Statement.lean: 2 in Challenge.lean: 2
+five_core_hooks_93 IDENTICAL TEXT
+conjecture_1_5_first_inequality_fails IDENTICAL TEXT
+definitions block (namespace .. before first theorem): IDENTICAL TEXT
+-- full diff, source Statement.lean (<) against Challenge.lean (>):
+1c1
+< import Mathlib
+---
+> module
+2a3,6
+> public import Mathlib
+> 
+> @[expose] public section
+> 
+4c8
+< Lane 4, Dec 12 2026. Statement only (proof is `sorry`).
+---
+> Dec 12 2026. Statement only (proof is `sorry`).
+
+== 6. definitions in Challenge.lean against definitions in HookBias/Proof.lean (text, from namespace to the first theorem / the proof machinery) ==
+IDENTICAL TEXT

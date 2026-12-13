@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "An inequality of Conjecture 1.5 on hook lengths in 5-core partitions fails at n = 93"
+  description: >-
+    Lean 4 proof that Conjecture 1.5 of arXiv:2603.10140v2 (Baruah, Das, Mahanta, Saikia) fails
+    at n = 93. The project defines partitions, hook lengths, t-cores and the hook counts from
+    first principles, proves that a row-by-row generator lists exactly the 5-core partitions of
+    a given size, and computes in Lean's kernel that the 5-core partitions of 93 have 382 hooks
+    of length 1 and 384 hooks of length 3. So a_{5,1}(93) = 382 < 384 = a_{5,3}(93), and the
+    inequality a_{5,1}(n) >= a_{5,3}(n) does not hold for all n. No native_decide; only the
+    axioms propext, Quot.sound and Classical.choice. Not proved: any other n, the second
+    inequality, other t.
+  authors:
+    - "Tyler Satchel Orden"
+  responsible_maintainers:
+    - "Tyler Satchel Orden"
+  license: "MIT"
+  # Extra keys (allowed by the standard): identifiers for the author and the repository.
+  author_orcid: "https://orcid.org/0009-0004-9205-7422"
+  repository_url: "https://github.com/Tyorden/five-core-hooks-lean"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A17", "11P81"]
+
+sources:
+  - title: "Hook Length Biases in t-Core Partitions"
+    authors:
+      - "N. D. Baruah"
+      - "H. Das"
+      - "P. J. Mahanta"
+      - "M. P. Saikia"
+    id: "arXiv:2603.10140"
+    type: "paper"
+    location: "Conjecture 1.5 (version 2, 12 March 2026): for all n >= 0, a_{5,1}(n) >= a_{5,3}(n) >= a_{5,6}(n)"
+    relationship: "formalizes"
+    note: >-
+      The conjecture is read from the arXiv text (versions 1 and 2). This project formalizes
+      the definitions of partition, hook length, t-core and a_{t,k}(n) as stated in the paper,
+      and proves that the inequality a_{5,1}(n) >= a_{5,3}(n) fails at n = 93. It does not
+      prove or refute the second inequality, and it does not claim that no earlier report of
+      the failure exists.
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalized and proved: the set of 5-core partitions of 93 exists as a finite set and has
+    382 boxes of hook length 1 and 384 boxes of hook length 3 in total; hence the statement
+    "for all n and every finite set S of all 5-core partitions of n, the number of hooks of
+    length 3 is at most the number of hooks of length 1" is false. Not done: any n other than
+    93; the inequality between hooks of length 3 and 6; any t other than 5; any statement
+    about the literature.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "HookBias.five_core_hooks_93"
+      file: "HookBias/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "HookBias.conjecture_1_5_first_inequality_fails"
+      file: "HookBias/Proof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic) (candidate found by agents on a second machine)", "Claude Opus 5.5 (Lean files and checks)", "Claude Sonnet 5.5 (assembly of this repository)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted, under the author's direction. Claude agents on a second machine found the
+        candidate n = 93 by computer search. Claude on the author's machine wrote and ran
+        programs that confirm the counts, wrote the Lean files and built them with Lean 4.35.0
+        and Mathlib v4.35.0 on 12 December 2026, and assembled this repository. The kernel
+        checks every claim; the generator and the programs are not trusted.
+      cost:
+        wall_time: "the proof file builds in a few minutes; the Lean files were written on 12 December 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "one laptop"
+      prompting_notes: >-
+        Prompt logs are not included. The task given to the model was to state the inequality
+        from the paper's definitions and prove it fails at n = 93 with kernel computation, no
+        sorry and no native_decide.
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    Claude (Anthropic), a large language model, assisted this work under my direction: Claude
+    agents on a second machine found the candidate, and Claude on my machine wrote and ran the
+    check; I take full responsibility for the result. No AI system is an author.
+
+fidelity:
+  divergences: >-
+    A partition is a list of naturals that is weakly decreasing, has positive entries and sums
+    to n; one list per partition. Boxes are pairs (i, j) with rows and columns numbered from 0.
+    The hook length of box (i, j) is (row length - j - 1) + (number of lower rows longer than j)
+    + 1, which is the arm plus the leg plus 1; natural subtraction is exact because j is less
+    than the row length. A t-core is a partition with no box whose hook length is divisible
+    by t. "The set of all t-core partitions of n" is pinned down by membership (a finite set S
+    with l in S exactly when l is a partition of n and a t-core), so a_{t,k}(n) is the sum of
+    hookCount k over S. The theorem for n = 93 asserts the existence of such an S with the two
+    sums 382 and 384. The second theorem is the negation of "for all n and all such S, the
+    count for hook length 3 is at most the count for hook length 1". The statement n >= 0 of
+    the conjecture includes n = 93. The second inequality of the conjecture is not formalized.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), independent check by a fresh session that did not write the Lean files, 12 December 2026: statement compared with the TeX of the paper (versions 1 and 2), two programs of its own agree, kernel check re-run; verdict that the Lean claim matches"
+  notes: >-
+    Reviewed by AI sessions only; not reviewed by a human other than the author. The paper is
+    an arXiv preprint and no person has refereed this formalization.
+
+alignment:
+  namespace: "HookBias"
+  statements:
+    - source: "a_{5,1}(93) = 382 and a_{5,3}(93) = 384 (computed from the definitions of Section 1 of the paper)"
+      lean: "HookBias.five_core_hooks_93"
+      module: "HookBias.Proof"
+      status: "proved"
+    - source: "Conjecture 1.5, inequality a_{5,1}(n) >= a_{5,3}(n) for all n >= 0 (refuted)"
+      lean: "HookBias.conjecture_1_5_first_inequality_fails"
+      module: "HookBias.Proof"
+      status: "proved"
+    - source: "Definitions: partition, Young diagram, hook length, t-core, a_{t,k}(n) (paper, Section 1)"
+      lean: "HookBias.IsPartitionOf, HookBias.boxes, HookBias.hookLength, HookBias.IsCore, HookBias.hookCount"
+      module: "HookBias.Proof"
+      status: "other"
+      note: "Definitions, repeated word for word in Challenge.lean."
+
+acknowledgements: >-
+  Lean 4 and Mathlib.
