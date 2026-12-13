@@ -112,9 +112,9 @@ fidelity:
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Claude Opus 5.5 (Anthropic), independent check by a fresh session that did not write the Lean files, 12 December 2026: statement compared with the TeX of the paper (versions 1 and 2), two programs of its own agree, kernel check re-run; verdict that the Lean claim matches"
+    - "Claude Opus 5.5 (Anthropic), independent check by a separate Claude Opus 5.5 instance that did not write the Lean files, 12 December 2026: statement compared with the TeX of the paper (versions 1 and 2), two programs of its own agree, kernel check re-run; verdict that the Lean claim matches"
   notes: >-
-    Reviewed by AI sessions only; not reviewed by a human other than the author. The paper is
+    Reviewed by AI systems only; not reviewed by a human other than the author. The paper is
     an arXiv preprint and no person has refereed this formalization.
 
 alignment:

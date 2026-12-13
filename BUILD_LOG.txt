@@ -39,7 +39,7 @@ tools/CompareStatements.lean:16:3. the proof in `Solution` depends on no axiom o
 tools/CompareStatements.lean:90:public unsafe def main (args : List String) : IO UInt32 := do
 tools/CompareStatements.lean:129:        ok := false; IO.println s!"FAIL {thm}: uses the axiom {n}"
 tools/CompareStatements.lean:132:    IO.println s!"{thm}: Challenge placeholder uses sorryAx: {call.contains ``sorryAx}"
-(Challenge.lean:45 and :50 are the two intended sorry lines; Challenge.lean:8 is a comment; the tools/CompareStatements.lean lines are the words in the comparison tool itself, copied from the author's difference triangle set repository. HookBias/ and Solution.lean and Axioms.lean: no hit.)
+(Challenge.lean:45 and :50 are the two intended sorry lines; Challenge.lean:8 is a comment; the tools/CompareStatements.lean lines are the words in the comparison tool itself. HookBias/ and Solution.lean and Axioms.lean: no hit.)
 
 == 5. statement text against the source Statement.lean (the earlier single-file version, Statement.lean) ==
 theorems in source Statement.lean: 2 in Challenge.lean: 2

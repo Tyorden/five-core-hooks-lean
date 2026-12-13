@@ -1,6 +1,6 @@
 # An inequality on hook lengths of 5-core partitions fails at n = 93, checked in Lean 4
 
-**Author:** Tyler Satchel Orden, independent researcher, ORCID 0009-0004-9205-7422.
+**Author:** Tyler Satchel Orden, independent researcher, Los Angeles; ORCID 0009-0004-9205-7422.
 
 Lean 4 proof that an inequality in Conjecture 1.5 of N. D. Baruah, H. Das, P. J. Mahanta and M. P. Saikia, "Hook Length Biases in t-Core Partitions", arXiv:2603.10140v2 (12 March 2026), fails at n = 93. A t-core partition is a partition in which no hook length is divisible by t. Write a_{t,k}(n) for the number of hooks of length k, counted over all t-core partitions of n. Conjecture 1.5 of that paper says that a_{5,1}(n) ≥ a_{5,3}(n) ≥ a_{5,6}(n) for all n ≥ 0. It fails at n = 93. This repository proves that the 5-core partitions of 93 have 382 hooks of length 1 and 384 hooks of length 3, so a_{5,1}(93) = 382 < 384 = a_{5,3}(93), and the left inequality a_{5,1}(n) ≥ a_{5,3}(n) does not hold for all n. No `native_decide` is used, and no proof uses `sorry` (only `Challenge.lean`, the registry's statement file, has `sorry` placeholders, by design). The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. No person has refereed the proof or the statements.
 
@@ -16,7 +16,7 @@ The definitions are written out from first principles in the file, so that nothi
 ## What is NOT proved in Lean
 
 - Nothing about any n other than 93.
-- Nothing about the right inequality a_{5,3}(n) ≥ a_{5,6}(n). Not proved in this repository: the right inequality fails at n = 793 (9732 < 9746). That case is checked in Lean with `native_decide` and by programs in the note below.
+- Nothing about the right inequality a_{5,3}(n) ≥ a_{5,6}(n); it fails at n = 793 (9732 < 9746), which is not proved in this repository (the note below checks it with programs and with Lean's `native_decide`).
 - Nothing about t other than 5, and nothing about hooks of other lengths.
 - That the source paper states Conjecture 1.5 as written: that is a reading of the arXiv text (version 2), recorded in `formalization.yaml`, not a Lean fact.
 
