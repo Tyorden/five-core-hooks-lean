@@ -49,7 +49,16 @@ N. D. Baruah, H. Das, P. J. Mahanta and M. P. Saikia, "Hook Length Biases in t-C
 
 ## Note, programs and further cases
 
-A short note with the programs, the lists of 5-cores and the table of all failures for n <= 1000: https://doi.org/10.5281/zenodo.25140732 . It is not refereed.
+A short note with the programs, the lists of 5-cores and the table of all failures for n <= 1000: https://doi.org/10.5281/zenodo.25140731 . It is not refereed.
+
+## How to cite
+
+If you use these results or files, please cite both:
+
+- T. S. Orden, "A counterexample to a conjecture on hook lengths in 5-core partitions", Zenodo, 2026. https://doi.org/10.5281/zenodo.25140731 (this link always opens the newest version: the note; it is not refereed).
+- T. S. Orden, five-core-hooks-lean (Lean 4 proofs), https://github.com/Tyorden/five-core-hooks-lean .
+
+A machine-readable form is in `CITATION.cff`.
 
 ## Use of AI
 

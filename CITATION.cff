@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these results or files, please cite the work below and this repository."
+title: "five-core-hooks-lean"
+type: software
+authors:
+  - family-names: Orden
+    given-names: Tyler Satchel
+    orcid: "https://orcid.org/0009-0004-9205-7422"
+repository-code: "https://github.com/Tyorden/five-core-hooks-lean"
+license: MIT
+preferred-citation:
+  type: generic
+  title: "A counterexample to a conjecture on hook lengths in 5-core partitions"
+  authors:
+    - family-names: Orden
+      given-names: Tyler Satchel
+      orcid: "https://orcid.org/0009-0004-9205-7422"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.25140731"
